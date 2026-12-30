@@ -6,7 +6,7 @@
 
 由于模板文件 `通版.psd` 瘦身后仍为 145.6 MB（超出 Git 普通文件 100 MB 限制），已将**完整一键包（含瘦身版 `通版.psd` + 最新技能 + 全部参考图与教程）**打包上传至本仓库的 **[Release v1.0.0](https://github.com/invaders-2/red-dragonfly-skill/releases/tag/v1.0.0)**：
 
-1. 打开 **[Releases → v1.0.0](https://github.com/invaders-2/red-dragonfly-skill/releases/tag/v1.0.0)**，下载 **`红蜻蜓-白底套版-同事一键包-v1.0.zip`**。
+1. 打开 **[Releases → v1.0.0](https://github.com/invaders-2/red-dragonfly-skill/releases/tag/v1.0.0)**，下载 **`red-dragonfly-colleague-pack-v1.0.zip`**。
 2. 完整解压到本地目录，确保已安装 **Adobe Photoshop 桌面版**、**Python 3.10+** 及通版字体 **`HarmonyOS Sans SC`（常规 & Light）**。
 3. 运行目录内的 `RedDragonfly/install.py`（参考包内 Windows / Mac 安装教程 PDF）：
    - 自动创建 Python 虚拟环境并安装依赖；
@@ -18,7 +18,7 @@
    /red-dragonfly 只预检产品表和素材，列出款号、主色、颜色数量及缺失项，暂不制作。
    ```
 
-> 若通过 `git clone` 拉取本仓库，只需从 [Release v1.0.0](https://github.com/invaders-2/red-dragonfly-skill/releases/tag/v1.0.0) 单独下载 `通版.psd` 放入 `白底详情套版/规范/通版/通版.psd` 即可运行 `install.py`。
+> 若通过 `git clone` 拉取本仓库，只需从 [Release v1.0.0](https://github.com/invaders-2/red-dragonfly-skill/releases/tag/v1.0.0) 单独下载 `tongban-template.psd` 重命名为 `通版.psd` 放入 `白底详情套版/规范/通版/通版.psd` 即可运行 `install.py`。
 
 ## 本版核心优化亮点
 
