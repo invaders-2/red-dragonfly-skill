@@ -1,0 +1,7 @@
+﻿红蜻蜓白底详情套版 · DeepSeek Harness 桌面版
+完整解压，按自己的电脑系统打开对应 PDF。安装前请准备 Photoshop 2026、Python 3.12、通版字体和 DeepSeek Harness 桌面版。无需安装 Codex。仅限授权使用品牌模板的同事。
+首次安装在 DeepSeek Harness 打开含 install.py 的 RedDragonfly 目录，复制对应系统指令文件里的第一段。安装程序会下载 Python 依赖，检查 Photoshop 连接，备份同名旧技能并更新。保留桌面已有同名项目文件。请核对旧表有主色列，旧通版与此包一致。
+安装完重启 DeepSeek Harness。日常打开桌面 RED DRAGONFLY 下的白底详情套版，放好白底图和产品信息.xls，新建对话，直接发送下面这句，斜杠命令后保留空格。
+/red-dragonfly 只预检产品表和素材，列出款号、主色、颜色数量及缺失项，暂不制作。
+预检通过后先试一款，核对选图和跟高线，再跑整批。如果无法查看图片或控制 Photoshop，请先解决权限和模型能力问题。
+本包未在 Windows 实机或 DeepSeek 对话中完整跑过批量出图。请遵守公司对原图和产品资料的使用规定。
