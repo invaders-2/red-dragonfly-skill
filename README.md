@@ -1,6 +1,6 @@
 # 红蜻蜓鞋类电商白底图批量套版技能（`red-dragonfly`）
 
-本仓库包含最新优化后的 `red-dragonfly` 技能、**内置通版必需字体（`HarmonyOS Sans SC` 常规与 Light）**、一键安装脚本（自动适配 **Codex、DeepSeek Harness、Antigravity**）、参考图、模板切片及使用教程，公开可直接拉取部署。
+本仓库包含最新优化后的 `red-dragonfly` 技能、**内置通版全套 5 款字体（`HarmonyOS Sans SC Regular/Light`、`HelveticaNeueLTPro-Md`、`SourceHanSansCN-Light`、`Poppins-Light`）**、一键安装脚本（自动适配 **Codex、DeepSeek Harness、Antigravity**）、参考图、模板切片及使用教程，公开可直接拉取部署。
 
 ## 同事零门槛安装（支持让 Codex / AI 自动执行）
 
@@ -12,13 +12,12 @@
 ### 方式 B：手动下载完整一键包
 1. 打开 **[Releases → v1.0.0](https://github.com/invaders-2/red-dragonfly-skill/releases/tag/v1.0.0)**，下载 **`red-dragonfly-colleague-pack-v1.0.zip`**（已内置最新技能、鸿蒙字体与无损瘦身版 `通版.psd`）。
 2. 完整解压后运行 `RedDragonfly/install.py` 即可自动完成：
-   - 安装通版必需字体 **`HarmonyOS Sans SC`（Regular & Light）**（Windows 免管理员权限安装至用户字体目录；Mac 安装至 `~/Library/Fonts/`；若 Photoshop 正在运行请重启一次生效）；
+   - 自动安装 `fonts/` 下全部 5 款通版字体（`HarmonyOS Sans SC Regular/Light`、`HelveticaNeueLTPro-Md`、`SourceHanSansCN-Light`、`Poppins-Light`）（Windows 免管理员权限安装至用户字体目录；Mac 安装至 `~/Library/Fonts/`；若 Photoshop 正在运行请重启一次生效）；
    - 安装技能至 Codex（`~/.codex/skills/red-dragonfly`）、DeepSeek Harness（`~/.dsh/skills/red-dragonfly`）及 Antigravity（如已安装）。
 
 ### 前置环境要求
 - Adobe Photoshop 桌面版（Windows / macOS）
 - Python 3.10+
-- （注：通版内静态英文标题使用的 `Helvetica Neue` 属商业版权字体，未包含在公开仓库中，自动套版脚本不修改这些静态层，不安装也不影响正常出图。）
 
 ### 日常使用
 把 `产品信息.xls` 和按款号分好的 `白底图` 放入桌面 `RED DRAGONFLY/白底详情套版`，重启 Codex / 工具后新建对话发送：
