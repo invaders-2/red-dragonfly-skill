@@ -8,6 +8,46 @@ from windows_ps import desktop
 
 PSD_URL = 'https://github.com/invaders-2/red-dragonfly-skill/releases/download/v1.0.0/tongban-template.psd'
 
+def install_fonts(fonts_dir: Path):
+    if not fonts_dir.is_dir():
+        return
+    files = sorted(f for f in fonts_dir.iterdir() if f.suffix.lower() in ('.ttf', '.otf'))
+    if not files:
+        return
+    installed = []
+    if sys.platform == 'win32':
+        import ctypes, winreg
+        sys_fonts = Path(os.environ.get('WINDIR', r'C:\Windows')) / 'Fonts'
+        user_fonts = Path(os.environ['LOCALAPPDATA']) / 'Microsoft/Windows/Fonts'
+        user_fonts.mkdir(parents=True, exist_ok=True)
+        reg_path = r'Software\Microsoft\Windows NT\CurrentVersion\Fonts'
+        with winreg.CreateKey(winreg.HKEY_CURRENT_USER, reg_path) as key:
+            for f in files:
+                if (sys_fonts / f.name).exists() or (user_fonts / f.name).exists():
+                    continue
+                dst = user_fonts / f.name
+                shutil.copy2(f, dst)
+                label = f.stem.replace('_', ' ') + (' (TrueType)' if f.suffix.lower() == '.ttf' else ' (OpenType)')
+                winreg.SetValueEx(key, label, 0, winreg.REG_SZ, str(dst))
+                ctypes.windll.gdi32.AddFontResourceW(str(dst))
+                installed.append(f.name)
+        if installed:
+            # Broadcast WM_FONTCHANGE (0x001D) to HWND_BROADCAST (0xFFFF)
+            ctypes.windll.user32.SendMessageTimeoutW(0xFFFF, 0x001D, 0, 0, 0x0002, 1000, None)
+    elif sys.platform == 'darwin':
+        sys_fonts = Path('/Library/Fonts')
+        user_fonts = Path.home() / 'Library/Fonts'
+        user_fonts.mkdir(parents=True, exist_ok=True)
+        for f in files:
+            if (sys_fonts / f.name).exists() or (user_fonts / f.name).exists():
+                continue
+            shutil.copy2(f, user_fonts / f.name)
+            installed.append(f.name)
+    if installed:
+        print('已自动安装通版字体：' + ', '.join(installed) + '（如 Photoshop 正在运行，请重启一次以加载新字体）', flush=True)
+    else:
+        print('通版字体已就绪（HarmonyOS Sans SC）', flush=True)
+
 def ensure_template(psd_path: Path):
     if psd_path.is_file() and psd_path.stat().st_size > 10 * 1024 * 1024:
         return
@@ -42,6 +82,7 @@ def install():
     src_skill = base / 'red-dragonfly'
     if not (src_skill / 'SKILL.md').is_file():
         raise SystemExit('请完整解压或克隆仓库后安装（缺少 red-dragonfly/SKILL.md）')
+    install_fonts(base / 'fonts')
     ensure_template(src / '规范/通版/通版.psd')
 
     if not exe.exists():
@@ -65,7 +106,6 @@ def install():
     for d in ('白底图', '交付/男鞋', '交付/女鞋'):
         (project / d).mkdir(parents=True, exist_ok=True)
 
-    # Install to Codex, DeepSeek Harness, and Antigravity automatically
     targets = [
         Path(os.environ.get('CODEX_HOME') or Path.home() / '.codex') / 'skills/red-dragonfly',
         Path(os.environ.get('DSH_HOME') or Path.home() / '.dsh') / 'skills/red-dragonfly',
